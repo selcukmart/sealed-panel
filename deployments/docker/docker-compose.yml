@@ -1,0 +1,15 @@
+services:
+  sealed-panel:
+    build:
+      context: ../../
+      dockerfile: deployments/docker/Dockerfile
+    ports:
+      - "8443:8443"
+    volumes:
+      - sealed-data:/app/data
+    environment:
+      - SEALED_ENV=production
+    restart: unless-stopped
+
+volumes:
+  sealed-data:

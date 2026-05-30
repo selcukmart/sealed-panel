@@ -1,0 +1,27 @@
+server:
+  port: 8443
+  tls: true
+
+encryption:
+  primary: aes-256-gcm
+  secondary: chacha20-poly1305
+  custom_cipher: true
+
+seal:
+  threshold: 3
+  total_shares: 5
+
+storage:
+  driver: sqlcipher
+  encryption_key_source: vault
+  dsn: "file:sealed.db?_pragma_key=CHANGE_ME"
+
+auth:
+  steps: 2
+  session_ttl: 15m
+  auto_logout: 5m
+
+security:
+  vpn_required: true
+  log_user_activity: false
+  auto_vanish_default_ttl: 720h
